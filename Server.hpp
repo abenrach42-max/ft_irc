@@ -1,23 +1,30 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   irc.hpp                                            :+:      :+:    :+:   */
+/*   Server.hpp                                         :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
 /*   By: abenrach <abenrach@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/18 14:31:14 by abenrach          #+#    #+#             */
-/*   Updated: 2026/11/20 23:40:24 by abenrach         ###   ########.fr       */
+/*   Updated: 2026/12/14 16:19:39 by abenrach         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#ifndef IRC_HPP
-# define IRC_HPP
+#ifndef SERVER_HPP
+# define SERVER_HPP
 
-# include <iostream>
-# include <string>
-# include <exception>
-# include <cctype>
-# include <cstdlib>
+# define _POSIX_C_SOURCE 200112L
+
+#include <iostream>
+#include <exception>
+#include <sys/socket.h>
+#include <netinet/in.h>
+#include <arpa/inet.h>
+#include <cstdlib>
+#include <unistd.h>
+#include <cstring>
+#include <string>
+#include <netdb.h>
 
 class   Server
 {
@@ -25,12 +32,14 @@ class   Server
         std::string _port_str;
         unsigned int    _port;
         std::string _password;
+        int         _socket_fd;
+        addrinfo    *_info_addr;
     public:
         Server(char *port, char *password);
-        Server(const Server &src);
-        Server  &operator=(const Server &src);
         ~Server(void);
+        void    create_sock_serv(void);
         void    parse_argument(void);
+        int getSocketFd(void);
 };
 
 #endif

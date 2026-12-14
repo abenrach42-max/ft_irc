@@ -1,12 +1,16 @@
 NAME = ircserv
 
 SRCS = main.cpp \
-		irc_parse.cpp \
-		irc.cpp
+		Server_parse.cpp \
+		Server.cpp \
+		Client.cpp \
+		Utils1.cpp
 
 OBJS = $(SRCS:.cpp=.o)
 
-HEADERS = irc.hpp
+HEADERS = Client.hpp \
+			Server.hpp \
+			Utils.hpp
 
 CC = c++
 
